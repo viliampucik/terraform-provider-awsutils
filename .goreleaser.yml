@@ -29,6 +29,9 @@ builds:
         goarch: "386"
       - goos: darwin
         goarch: arm
+      # Go no longer supports it.
+      - goos: windows
+        goarch: arm
     binary: "{{ .ProjectName }}_v{{ .Version }}"
 
 archives:

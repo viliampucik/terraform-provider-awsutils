@@ -66,18 +66,21 @@ Authentication works as in the
 
 State written by `cloudposse/awsutils` 0.20.1 plans without changes. To switch an existing state to this provider:
 
-```sh
-terraform state replace-provider cloudposse/awsutils viliampucik/awsutils
-```
+1. Change `source` in `required_providers` to `viliampucik/awsutils`.
+2. Point the state at the new address:
 
-Then change `source` in `required_providers`. What changes:
+   ```sh
+   terraform state replace-provider cloudposse/awsutils viliampucik/awsutils
+   ```
+
+3. Run `terraform init -upgrade` to install the provider, then `terraform plan`.
+
+What changes:
 
 - Terraform 1.0 or later is required.
 - The `aws_arn` data source is `awsutils_arn`.
 - The `endpoints` block accepts only the services the provider uses: `ec2`, `guardduty`, `iam`, `macie2`,
   `securityhub` and `sts`.
-- The deprecated `AWS_EC2_ENDPOINT`, `AWS_IAM_ENDPOINT` and `AWS_STS_ENDPOINT` environment variables still work, as do
-  their `TF_AWS_` forms. Prefer `AWS_ENDPOINT_URL_<SERVICE>`, which the AWS SDK reads.
 - The deprecated `AWS_EC2_ENDPOINT`, `AWS_IAM_ENDPOINT` and `AWS_STS_ENDPOINT` environment variables still work, as do
   their `TF_AWS_` forms. Prefer `AWS_ENDPOINT_URL_<SERVICE>`, which the AWS SDK reads.
 - `forbidden_account_ids` is enforced. Earlier versions accepted it and never rejected an account.
@@ -106,7 +109,15 @@ and merge with upstream.
 ## Releasing
 
 Pushing a tag `v*` runs [GoReleaser](./.goreleaser.yml), which builds, signs and publishes a GitHub release in the
-layout the Terraform Registry expects. It needs the repository secrets `GPG_PRIVATE_KEY` and `PASSPHRASE`.
+layout the Terraform Registry expects. The tests run first. The tag must be a version above `v0.20.1`, the last
+upstream release, whose tags this repository carries.
+
+One-time setup:
+
+- Enable GitHub Actions and Dependabot for the repository. Both are off by default in a fork.
+- Add the repository secrets `GPG_PRIVATE_KEY`, an ASCII-armored private key, and `PASSPHRASE`.
+- Sign in to the [Terraform Registry](https://registry.terraform.io), add the public key of that GPG key under
+  signing keys, and publish this repository as a provider.
 
 ## License
 
