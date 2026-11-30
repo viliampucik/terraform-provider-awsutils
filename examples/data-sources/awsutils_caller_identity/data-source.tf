@@ -1,7 +1,7 @@
 terraform {
   required_providers {
     awsutils = {
-      source = "cloudposse/awsutils"
+      source = "viliampucik/awsutils"
     }
   }
 }

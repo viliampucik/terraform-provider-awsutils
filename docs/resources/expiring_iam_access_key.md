@@ -16,7 +16,7 @@ Provides an IAM access key that expires after max_age seconds. This is a set of 
 terraform {
   required_providers {
     awsutils = {
-      source = "cloudposse/awsutils"
+      source = "viliampucik/awsutils"
     }
   }
 }

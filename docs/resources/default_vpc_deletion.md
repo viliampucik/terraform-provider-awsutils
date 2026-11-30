@@ -34,7 +34,7 @@ deletion and nothing will be restored when `terraform destroy` is run.
 terraform {
   required_providers {
     awsutils = {
-      source = "cloudposse/awsutils"
+      source = "viliampucik/awsutils"
     }
   }
 }

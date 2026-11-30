@@ -27,7 +27,7 @@ readiness score for the associated standard.
 terraform {
   required_providers {
     awsutils = {
-      source = "cloudposse/awsutils"
+      source = "viliampucik/awsutils"
     }
   }
 }

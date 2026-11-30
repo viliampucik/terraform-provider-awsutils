@@ -18,7 +18,7 @@ func main() {
 	flag.Parse()
 
 	err := providerserver.Serve(context.Background(), provider.New(version.ProviderVersion), providerserver.ServeOpts{
-		Address: "registry.terraform.io/cloudposse/awsutils",
+		Address: "registry.terraform.io/viliampucik/awsutils",
 		Debug:   *debug,
 	})
 	if err != nil {

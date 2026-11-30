@@ -16,7 +16,7 @@ Passthru for configuring and executing `aws ec2 export-client-vpn-client-configu
 terraform {
   required_providers {
     awsutils = {
-      source = "cloudposse/awsutils"
+      source = "viliampucik/awsutils"
     }
   }
 }

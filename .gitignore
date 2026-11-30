@@ -47,3 +47,5 @@ docs/terraform.md
 # nix files
 .envrc
 .direnv/
+terraform-provider-awsutils
+dist/

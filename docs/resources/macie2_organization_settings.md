@@ -23,7 +23,7 @@ enable existing accounts. Use this resource to enable a list of existing account
 terraform {
   required_providers {
     awsutils = {
-      source = "cloudposse/awsutils"
+      source = "viliampucik/awsutils"
     }
   }
 }

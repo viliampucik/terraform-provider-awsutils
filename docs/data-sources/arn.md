@@ -16,7 +16,7 @@ Parses an Amazon Resource Name (ARN) into its constituent parts.
 terraform {
   required_providers {
     awsutils = {
-      source = "cloudposse/awsutils"
+      source = "viliampucik/awsutils"
     }
   }
 }

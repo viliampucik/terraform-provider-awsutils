@@ -1,12 +1,12 @@
 ---
 layout: ""
-page_title: "Provider: Cloud Posse AWS Utils"
+page_title: "Provider: AWS Utils"
 description: |-
   The AWS utils provider contains data sources to perform tasks that are difficult to perform in the official AWS
   Terraform provider.
 ---
 
-# Cloud Posse AWS Utils Provider
+# AWS Utils Provider
 
 The AWS utils provider contains resources and data sources to perform tasks that are difficult to perform in the
 official AWS Terraform.
@@ -20,7 +20,7 @@ configuration. See [Managing several Regions and accounts with one provider conf
 terraform {
   required_providers {
     awsutils = {
-      source = "cloudposse/awsutils"
+      source = "viliampucik/awsutils"
     }
   }
 }
