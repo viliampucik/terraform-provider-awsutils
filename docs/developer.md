@@ -4,14 +4,16 @@ If you wish to work on the provider, you'll first need [Go](http://www.golang.or
 
 To compile the provider, run `go install`. This will build the provider and put the provider binary in the `$GOPATH/bin` directory.
 
-To generate or update documentation, run `go generate`.
+To generate or update documentation, run `make docs`.
 
-In order to run the full suite of Acceptance tests, run `atmos testacc`.
+To run the tests, run `make test`. They need the `terraform` CLI on the `PATH`.
 
-_Note:_ Acceptance tests create real resources, and often cost money to run.
+The tests run the provider against a fake of the AWS APIs, so they need no AWS account and create no real resources.
+With `TF_ACC=1` they also download the last release of the provider that was built on Terraform Plugin SDK v2, and
+check that state written by it plans without changes:
 
 ```sh
-$ atmos testacc
+$ make testacc
 ```
 
 ### Testing Locally
@@ -23,7 +25,7 @@ For testing this provider, you can edit your `~/.terraformrc` file with the foll
 ```hcl
 provider_installation {
   dev_overrides  {
-    "cloudposse/awsutils" = "/path/to/your/code/github.com/cloudposse/terraform-provider-awsutils/"
+    "viliampucik/awsutils" = "/path/to/your/code/github.com/viliampucik/terraform-provider-awsutils/"
   }
 
   # For all other providers, install them directly from their origin provider
@@ -38,7 +40,7 @@ With that in place, you can build the provider (see above) and add a provider bl
 ```hcl
 required_providers {
     awsutils = {
-      source = "cloudposse/awsutils"
+      source = "viliampucik/awsutils"
     }
   }
 ```
@@ -50,12 +52,12 @@ $ terraform init
 Initializing the backend...
 
 Initializing provider plugins...
-- Finding latest version of cloudposse/awsutils...
+- Finding latest version of viliampucik/awsutils...
 
 Warning: Provider development overrides are in effect
 
 The following provider development overrides are set in the CLI configuration:
- - cloudposse/awsutils in /path/to/your/code/github.com/cloudposse/terraform-provider-awsutils
+ - viliampucik/awsutils in /path/to/your/code/github.com/viliampucik/terraform-provider-awsutils
 
 The behavior may therefore not match any released version of the provider and
 applying changes may cause the state to become incompatible with published
@@ -68,7 +70,7 @@ terraform apply
 Warning: Provider development overrides are in effect
 
 The following provider development overrides are set in the CLI configuration:
- - cloudposse/awsutils in /Users/matt/code/src/github.com/cloudposse/terraform-provider-awsutils
+ - viliampucik/awsutils in /path/to/your/code/github.com/viliampucik/terraform-provider-awsutils
 
 The behavior may therefore not match any released version of the provider and
 applying changes may cause the state to become incompatible with published
