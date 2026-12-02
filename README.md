@@ -66,14 +66,17 @@ Authentication works as in the
 
 State written by `cloudposse/awsutils` 0.20.1 plans without changes. To switch an existing state to this provider:
 
-1. Change `source` in `required_providers` to `viliampucik/awsutils`.
-2. Point the state at the new address:
+1. In every module that declares the provider, change `source` in `required_providers` to `viliampucik/awsutils`
+   and adjust `version`: releases of this provider start above 0.20.1, so a constraint such as `~> 0.20.0` matches
+   none. A module you do not control that requires `cloudposse/awsutils` keeps using that provider.
+2. Run `terraform init` to install the provider.
+3. Point the state at the new address. Repeat this for every workspace and state:
 
    ```sh
    terraform state replace-provider cloudposse/awsutils viliampucik/awsutils
    ```
 
-3. Run `terraform init -upgrade` to install the provider, then `terraform plan`.
+4. Run `terraform plan`.
 
 What changes:
 
@@ -108,7 +111,7 @@ and merge with upstream.
 
 ## Releasing
 
-Pushing a tag `v*` runs [GoReleaser](./.goreleaser.yml), which builds, signs and publishes a GitHub release in the
+Pushing a version tag such as `v1.0.0` runs [GoReleaser](./.goreleaser.yml), which builds, signs and publishes a GitHub release in the
 layout the Terraform Registry expects. The tests run first. The tag must be a version above `v0.20.1`, the last
 upstream release, whose tags this repository carries.
 
@@ -117,7 +120,10 @@ One-time setup:
 - Enable GitHub Actions and Dependabot for the repository. Both are off by default in a fork.
 - Add the repository secrets `GPG_PRIVATE_KEY`, an ASCII-armored private key, and `PASSPHRASE`.
 - Sign in to the [Terraform Registry](https://registry.terraform.io), add the public key of that GPG key under
-  signing keys, and publish this repository as a provider.
+  signing keys, and publish this repository as a provider. The registry accepts RSA and DSA keys, not the ECC keys
+  that current GnuPG creates by default.
+- OpenTofu has its own registry: submit the provider and the key to
+  [opentofu/registry](https://github.com/opentofu/registry) for `tofu init` to find it.
 
 ## License
 
